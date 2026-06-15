@@ -1,0 +1,36 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 '/Users/luannguyen/Library/Application Support/Claude/local-agent-mode-sessions/skills-plugin/d6e89635-9574-4c78-9300-7f0c5a9d81ca/d7c05fb2-d023-4184-917a-72903e8b9019/skills/docx/scripts/office/soffice.py' --headless --convert-to pdf Ke_Hoach_Trien_Khai_LMS_AI.docx)",
+      "Bash(which soffice *)",
+      "Bash(unzip -t Ke_Hoach_Trien_Khai_LMS_AI.docx)",
+      "Bash(awk '{print $5\" bytes\"}')",
+      "Bash(unzip -l Ke_Hoach_Trien_Khai_LMS_AI.docx)",
+      "Bash(awk '{print $4}')",
+      "Read(//private/tmp/**)",
+      "Bash(rm -rf lmscheck)",
+      "Bash(mkdir lmscheck *)",
+      "Bash(unzip -q /Users/luannguyen/Desktop/LMS-AI/Ke_Hoach_Trien_Khai_LMS_AI.docx -d lmscheck)",
+      "Bash(node -e ' *)",
+      "Bash(npm root *)",
+      "Bash(NODE_PATH=$\\(npm root -g\\) node build_docx.js)",
+      "WebFetch(domain:lms-ai-nu.vercel.app)",
+      "Bash(rm -rf lc)",
+      "Bash(mkdir lc *)",
+      "Bash(unzip -q /Users/luannguyen/Desktop/LMS-AI/Ke_Hoach_Trien_Khai_LMS_AI.docx -d lc)",
+      "Bash(open \"/Users/luannguyen/Desktop/LMS-AI/LMS_AI_Slides.html\")",
+      "Bash(NODE_PATH=$\\(npm root -g\\) node build_nghiepvu.js)",
+      "Bash(unzip -t Mo_Ta_Nghiep_Vu_Chuc_Nang.docx)",
+      "Bash(rm -rf nv)",
+      "Bash(mkdir nv *)",
+      "Bash(unzip -q /Users/luannguyen/Desktop/LMS-AI/Mo_Ta_Nghiep_Vu_Chuc_Nang.docx -d nv)",
+      "Bash(node -e 'const fs=require\\(\"fs\"\\);const h=fs.readFileSync\\(\"LMS_AI_Slides.html\",\"utf8\"\\);const o=\\(h.match\\(/<section/g\\)||[]\\).length,c=\\(h.match\\(/<\\\\/section>/g\\)||[]\\).length;console.log\\(\"slides:\",\\(h.match\\(/<section class=\\\\\"slide/g\\)||[]\\).length,\"| open/close:\",o,c,o===c?\"OK\":\"MISMATCH\"\\);[\"Bản đồ chức năng\",\"Luồng nghiệp vụ tiêu biểu\",\"flowline\",\"process-daily\",\"human-in-the-loop\"].forEach\\(s=>console.log\\(h.includes\\(s\\)?\"✓\":\"✗\",s\\)\\);')",
+      "Bash(open Mo_Ta_Nghiep_Vu_Chuc_Nang.docx)",
+      "Bash(open LMS_AI_Slides.html)",
+      "Bash(gh repo *)",
+      "WebFetch(domain:github.com)",
+      "Bash(git ls-remote *)",
+      "Bash(echo \"exit: $?\")"
+    ]
+  }
+}
