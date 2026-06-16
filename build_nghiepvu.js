@@ -169,6 +169,18 @@ const C = [
     flow: ["Một sự kiện (ví dụ sinh viên nhóm D) sinh ra nhiệm vụ.", "Hệ thống đẩy nhiệm vụ sang Lark/Base qua API.",
       "Người phụ trách nhận và xử lý trên Lark.", "Trạng thái đồng bộ ngược về LMS.", "Đóng nhiệm vụ khi hoàn tất."],
     rules: ["Ánh xạ trường dữ liệu rõ ràng giữa hai hệ.", "Cơ chế retry khi lỗi đồng bộ.", "Lưu nhật ký đồng bộ."] },
+  { id: "C4", name: "Chăm sóc sinh viên",
+    purpose: "Quản lý hoạt động theo dõi, can thiệp và hỗ trợ sinh viên — đặc biệt nhóm nguy cơ (C/D, Risk Score cao) — để cải thiện kết quả học tập và rèn luyện.",
+    actors: "CTSV, Cố vấn học tập, Giảng viên", pre: "Sinh viên đã được phân loại nhóm và/hoặc có cảnh báo Risk Score.",
+    output: "Hồ sơ chăm sóc với lịch sử can thiệp và kết quả theo dõi.",
+    flow: ["Hệ thống đề xuất danh sách sinh viên cần chăm sóc (theo nhóm A–D và Risk Score).",
+      "Phân công cố vấn/người phụ trách cho từng sinh viên.", "Lập kế hoạch can thiệp (tư vấn, kèm cặp, nhắc nhở) và đặt lịch.",
+      "Thực hiện và ghi nhận nội dung, kết quả mỗi lần tiếp xúc.", "Theo dõi tiến triển; cập nhật Risk Score/nhóm sau can thiệp.",
+      "Đóng hồ sơ khi sinh viên ổn định hoặc chuyển cấp xử lý cao hơn."],
+    rules: ["Liên kết với phân loại 4 nhóm (C2) và Risk Score (D4) để ưu tiên đối tượng.",
+      "Mọi lần can thiệp được lưu vết, có người phụ trách rõ ràng.",
+      "Tự động nhắc lịch theo dõi và cảnh báo khi quá hạn chăm sóc.",
+      "Dữ liệu chăm sóc là nhạy cảm: kiểm soát truy cập theo vai trò."] },
 ];
 
 const D = [
@@ -233,6 +245,51 @@ const E = [
     rules: ["Chặn truy cập trực tiếp vào dịch vụ nội bộ.", "Áp rate limit chống lạm dụng.", "Chuẩn hóa định dạng lỗi."] },
 ];
 
+const F = [
+  { id: "F1", name: "Quản lý kỳ thi & cuộc thi",
+    purpose: "Trung tâm tổ chức mọi kỳ thi và cuộc thi: tạo, cấu hình, công bố và theo dõi toàn bộ vòng đời kỳ thi.",
+    actors: "Quản trị khảo thi, Phòng đào tạo, Giảng viên", pre: "Có quyền tổ chức khảo thi.",
+    output: "Kỳ thi/cuộc thi được khởi tạo với cấu hình đầy đủ, sẵn sàng cho các bước tiếp theo.",
+    flow: ["Tạo kỳ thi/cuộc thi (tên, loại, môn/lĩnh vực, thời gian).", "Cấu hình quy chế: hình thức (trắc nghiệm/tự luận/hỗn hợp), thời lượng, thang điểm.",
+      "Gắn ngân hàng câu hỏi và đề thi liên quan.", "Thiết lập ca thi, phòng thi và hội đồng.", "Công bố kỳ thi và mở đăng ký.", "Theo dõi trạng thái cho tới khi có kết quả."],
+    rules: ["Mỗi kỳ thi có quy chế và mốc thời gian rõ ràng.", "Phân biệt thi nội bộ (môn học) và cuộc thi (contest) mở rộng.", "Khóa cấu hình sau khi mở đăng ký để đảm bảo công bằng."] },
+  { id: "F2", name: "Ngân hàng câu hỏi",
+    purpose: "Quản lý kho câu hỏi dùng chung cho việc ra đề, phân loại theo môn và độ khó.",
+    actors: "Giảng viên, Quản trị khảo thi", pre: "Có môn học/lĩnh vực để gán câu hỏi.",
+    output: "Ngân hàng câu hỏi có cấu trúc, sẵn sàng cho việc sinh đề.",
+    flow: ["Tạo/nhập câu hỏi (trắc nghiệm, tự luận, điền khuyết...).", "Gán môn, chủ đề, độ khó và đáp án/barem.",
+      "Duyệt chất lượng câu hỏi.", "Gắn nhãn để lọc và tái sử dụng.", "Thống kê tần suất sử dụng và độ phân biệt."],
+    rules: ["Câu hỏi có phân loại độ khó và chủ đề.", "Câu hỏi phải được duyệt trước khi đưa vào đề chính thức.", "Kiểm soát quyền xem để tránh lộ đề."] },
+  { id: "F3", name: "Tạo & duyệt đề thi",
+    purpose: "Sinh đề thi từ ngân hàng câu hỏi theo ma trận đề, trộn đề và phê duyệt.",
+    actors: "Giảng viên ra đề, Hội đồng duyệt đề", pre: "Ngân hàng câu hỏi đã sẵn sàng.",
+    output: "Đề thi đã duyệt, kèm các mã đề trộn.",
+    flow: ["Khai báo ma trận đề (số câu theo chủ đề/độ khó).", "Hệ thống sinh đề tự động hoặc chọn thủ công.",
+      "Trộn câu hỏi/đáp án tạo nhiều mã đề.", "Hội đồng rà soát và phê duyệt.", "Khóa đề và lưu phiên bản."],
+    rules: ["Đề bám ma trận đã duyệt.", "Mỗi mã đề có đáp án tương ứng để chấm.", "Đề chỉ mở vào thời điểm thi để chống lộ đề."] },
+  { id: "F4", name: "Ca thi, phòng thi & xếp chỗ",
+    purpose: "Tổ chức ca thi, phân phòng, xếp chỗ thí sinh và phân công hội đồng coi thi.",
+    actors: "Quản trị khảo thi, Cán bộ coi thi", pre: "Kỳ thi đã được tạo và có danh sách thí sinh.",
+    output: "Lịch ca thi, sơ đồ phòng/chỗ ngồi và phân công coi thi.",
+    flow: ["Tạo các ca thi theo thời gian.", "Gán phòng thi và sức chứa.", "Xếp thí sinh vào phòng/chỗ ngồi (tránh trùng, chống gian lận).",
+      "Phân công cán bộ coi thi cho từng phòng.", "Xuất danh sách phòng thi và biên bản."],
+    rules: ["Không xếp quá sức chứa phòng.", "Hạn chế thí sinh cùng nhóm ngồi cạnh nhau.", "Mỗi phòng có tối thiểu số cán bộ coi thi theo quy chế."] },
+  { id: "F5", name: "Đăng ký dự thi",
+    purpose: "Quản lý đăng ký và xét duyệt danh sách thí sinh tham gia kỳ thi/cuộc thi.",
+    actors: "Sinh viên/Thí sinh, Quản trị khảo thi", pre: "Kỳ thi đã mở đăng ký.",
+    output: "Danh sách thí sinh hợp lệ cho kỳ thi.",
+    flow: ["Thí sinh đăng ký dự thi (hoặc hệ thống tự gán theo lớp/môn).", "Kiểm tra điều kiện dự thi (học phí, chuyên cần, tiên quyết).",
+      "Duyệt/từ chối đăng ký.", "Chốt danh sách dự thi.", "Gửi thông báo lịch và phòng thi."],
+    rules: ["Chỉ thí sinh đủ điều kiện mới được dự thi.", "Khóa đăng ký theo hạn quy định.", "Lưu vết thay đổi danh sách."] },
+  { id: "F6", name: "Chấm thi, kết quả & chứng chỉ",
+    purpose: "Chấm bài thi (tự động và thủ công), công bố kết quả, xếp hạng và cấp chứng chỉ.",
+    actors: "Giảng viên chấm thi, Hội đồng, Thí sinh (xem)", pre: "Kỳ thi đã hoàn tất và có bài làm.",
+    output: "Kết quả thi, bảng xếp hạng và chứng chỉ (nếu có).",
+    flow: ["Tự động chấm phần trắc nghiệm theo đáp án mã đề.", "Chấm tự luận (có thể dùng AI hỗ trợ — xem D3) với người duyệt cuối.",
+      "Tổng hợp điểm và phúc khảo nếu có khiếu nại.", "Công bố kết quả và xếp hạng.", "Cấp và xác thực chứng chỉ cho thí sinh đạt."],
+    rules: ["Trắc nghiệm chấm tự động; tự luận có người quyết định cuối.", "Hỗ trợ quy trình phúc khảo minh bạch.", "Chứng chỉ có mã xác thực chống giả mạo."] },
+];
+
 /* ===================== ASSEMBLE ===================== */
 const intro = [
   h1("Giới Thiệu & Cách Đọc"),
@@ -241,7 +298,7 @@ const intro = [
   ...["Mục đích – chức năng giải quyết việc gì.", "Người dùng – ai sử dụng/tham gia.", "Tiền điều kiện – điều kiện cần trước khi thực hiện.",
       "Luồng nghiệp vụ – các bước xử lý từ đầu vào đến đầu ra.", "Quy tắc nghiệp vụ – ràng buộc/nguyên tắc bắt buộc.", "Đầu ra – kết quả tạo ra."]
     .map((t) => new Paragraph({ numbering: { reference: "nv-bullets", level: 0 }, spacing: { after: 40 }, children: [new TextRun(t)] })),
-  p("Các chức năng được nhóm theo 5 phân hệ: (A) Lõi LMS, (B) Quản lý Dự án, (C) Tự động hóa CTSV, (D) AI Services, (E) Nền tảng.", { italics: true, color: GREY }),
+  p("Các chức năng được nhóm theo 6 phân hệ: (A) Lõi LMS, (B) Quản lý Dự án, (C) Tự động hóa CTSV, (D) AI Services, (E) Nền tảng, (F) Khảo thi.", { italics: true, color: GREY }),
 ];
 
 const titlePage = [
@@ -255,7 +312,7 @@ const titlePage = [
   new Paragraph({ alignment: AlignmentType.CENTER,
     border: { top: { style: BorderStyle.SINGLE, size: 12, color: ACCENT, space: 8 }, bottom: { style: BorderStyle.SINGLE, size: 12, color: ACCENT, space: 8 } },
     spacing: { before: 200, after: 200 },
-    children: [new TextRun({ text: "22 chức năng · 5 phân hệ · Lõi LMS · CTSV · AI Services", italics: true, size: 22, color: GREY })] }),
+    children: [new TextRun({ text: "29 chức năng · 6 phân hệ · Lõi LMS · CTSV · AI · Khảo thi", italics: true, size: 22, color: GREY })] }),
   new Paragraph({ spacing: { before: 1500 }, children: [new TextRun("")] }),
   new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: "Phiên bản 1.0 · 15/06/2026", size: 22, color: GREY })] }),
   new Paragraph({ children: [new PageBreak()] }),
@@ -271,6 +328,7 @@ const body = [
   ...groupHeading("C", "Tự động hóa CTSV"), ...C.flatMap(funcSpec),
   ...groupHeading("D", "AI Services"), ...D.flatMap(funcSpec),
   ...groupHeading("E", "Nền tảng"), ...E.flatMap(funcSpec),
+  ...groupHeading("F", "Khảo thi (Trung tâm tổ chức thi)"), ...F.flatMap(funcSpec),
 ];
 
 const doc = new Document({

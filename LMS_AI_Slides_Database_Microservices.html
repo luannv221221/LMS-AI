@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LMS AI – Hướng Kỹ Thuật Database &amp; Microservices</title>
+<style>
+  :root{
+    --navy:#1F3864; --blue:#2E5496; --accent:#2E75B6; --sky:#5B9BD5;
+    --green:#548235; --orange:#C55A11; --purple:#7030A0; --red:#C00000;
+    --ink:#1A2233; --grey:#5b6472; --line:#dde3ec; --bg:#eef2f8; --card:#ffffff;
+    --shadow:0 18px 50px rgba(20,40,80,.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:radial-gradient(1200px 700px at 80% -10%,#dbe6f7,transparent),
+               radial-gradient(900px 600px at -10% 110%,#e6ecf7,transparent),var(--bg);
+    color:var(--ink); -webkit-font-smoothing:antialiased; overflow:hidden;
+  }
+  .stage{height:100vh;display:flex;align-items:center;justify-content:center;padding:28px}
+  .slide{
+    display:none; width:min(1180px,96vw); aspect-ratio:16/9; max-height:92vh;
+    background:var(--card); border-radius:22px; box-shadow:var(--shadow);
+    padding:50px 56px; position:relative; overflow:hidden; animation:fade .45s ease;
+  }
+  .slide.active{display:flex;flex-direction:column}
+  @keyframes fade{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
+  .slide::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;
+    background:linear-gradient(var(--navy),var(--accent))}
+  .kicker{display:inline-flex;align-items:center;gap:8px;color:var(--accent);
+    font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+  .kicker::before{content:"";width:26px;height:3px;background:var(--accent);border-radius:2px}
+  h1{font-size:clamp(28px,3.8vw,48px);line-height:1.1;color:var(--navy);font-weight:800}
+  h2{font-size:clamp(22px,2.5vw,32px);color:var(--navy);font-weight:800;margin-bottom:4px}
+  .sub{color:var(--grey);font-size:clamp(14px,1.4vw,17px);margin-top:10px;line-height:1.5}
+  .content{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+  .scroll{overflow:auto}
+  p.lead{font-size:17px;color:var(--ink);line-height:1.6}
+  .cover{justify-content:center}
+  .cover h1{font-size:clamp(32px,4.8vw,62px)}
+  .cover .tag{margin-top:16px;font-size:clamp(16px,2vw,24px);color:var(--blue);font-weight:600;line-height:1.45}
+  .cover .meta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+  .pill{background:#eef4fc;border:1px solid #d4e3f6;color:var(--blue);font-weight:600;
+    padding:8px 15px;border-radius:999px;font-size:13.5px}
+  .pill b{color:var(--navy)}
+  .grid{display:grid;gap:14px;margin-top:8px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .card2{background:#f7fafe;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .card2 h3{font-size:16px;color:var(--navy);margin:0 0 5px}
+  .card2 p,.card2 li{font-size:13.5px;color:var(--grey);line-height:1.45}
+  .card2 ul{list-style:none;display:grid;gap:5px;margin-top:6px}
+  .card2 ul li::before{content:"▸ ";color:var(--accent);font-weight:700}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+  th{background:var(--navy);color:#fff;text-align:left;padding:9px 11px;font-weight:700;font-size:12.5px}
+  td{padding:8px 11px;border-bottom:1px solid var(--line);color:var(--ink);vertical-align:top;line-height:1.4}
+  tr:nth-child(even) td{background:#f6f9fd}
+  td.c,th.c{text-align:center}
+  .tag-chip{display:inline-block;padding:2px 9px;border-radius:6px;font-weight:700;font-size:11.5px;color:#fff;white-space:nowrap}
+  .arch{display:flex;flex-direction:column;gap:7px;margin-top:6px}
+  .layer{border-radius:11px;padding:11px 16px;color:#fff;display:flex;align-items:center;gap:12px}
+  .layer .t{font-weight:800;font-size:14.5px;min-width:175px}
+  .layer .d{font-size:12.5px;opacity:.95;line-height:1.35}
+  .arrow{text-align:center;color:var(--grey);font-size:12px;line-height:.3;margin:-2px 0}
+  .hl-box{background:linear-gradient(135deg,#1F3864,#2E75B6);color:#fff;border-radius:14px;
+    padding:18px 22px;font-size:15px;line-height:1.55;margin-top:12px}
+  .hl-box b{color:#fff}
+  .ms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+  .ms{border-radius:12px;padding:12px 14px;color:#fff;min-height:108px}
+  .ms .id{font-size:11px;font-weight:700;opacity:.85;letter-spacing:.06em}
+  .ms .nm{font-size:14px;font-weight:800;margin:4px 0 6px;line-height:1.25}
+  .ms .db{font-size:11.5px;opacity:.9;background:rgba(0,0,0,.15);display:inline-block;padding:2px 7px;border-radius:5px}
+  .scale-row{display:flex;gap:10px;margin-top:10px;align-items:stretch}
+  .scale{flex:1;border-radius:12px;border:1px solid var(--line);padding:12px 14px;background:#f7fafe}
+  .scale h4{font-size:13px;color:var(--navy);margin-bottom:6px}
+  .scale p{font-size:12px;color:var(--grey);line-height:1.4}
+  .flow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12px;margin:8px 0}
+  .flow .step{background:#eef4fc;border:1px solid #d4e3f6;border-radius:8px;padding:5px 9px;font-weight:600;color:var(--navy);white-space:nowrap}
+  .flow .arr{color:var(--accent);font-weight:800;font-size:14px}
+  .flow-box{background:#f7fafe;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:8px}
+  .flow-box h4{font-size:13px;color:var(--navy);margin-bottom:4px}
+  .flow-box p{font-size:11.5px;color:var(--grey);margin-bottom:6px}
+  .foot{position:absolute;left:56px;right:56px;bottom:18px;display:flex;justify-content:space-between;
+    align-items:center;color:var(--grey);font-size:12px;border-top:1px solid var(--line);padding-top:9px}
+  .foot .brand{font-weight:700;color:var(--navy)}
+  .progress{position:fixed;left:0;top:0;height:4px;background:linear-gradient(90deg,var(--accent),var(--sky));z-index:50;transition:width .3s}
+  .nav{position:fixed;right:22px;bottom:20px;display:flex;gap:8px;z-index:60}
+  .nav button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;
+    color:var(--navy);font-size:20px;cursor:pointer;box-shadow:0 6px 16px rgba(20,40,80,.12);
+    display:flex;align-items:center;justify-content:center}
+  .counter{position:fixed;left:22px;bottom:24px;color:var(--grey);font-size:13px;font-weight:600;z-index:60;
+    background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+  .dots{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;display:flex;gap:7px;z-index:60}
+  .dots i{width:9px;height:9px;border-radius:50%;background:#c4d0e2;cursor:pointer;transition:.2s}
+  .dots i.on{background:var(--accent);width:24px;border-radius:6px}
+  .hint{position:fixed;right:22px;top:18px;color:var(--grey);font-size:12px;z-index:60;opacity:.8}
+  @media print{
+    body{overflow:visible;background:#fff}
+    .stage{display:block;padding:0;height:auto}
+    .slide{display:flex!important;page-break-after:always;box-shadow:none;width:100%;aspect-ratio:auto;min-height:96vh;border-radius:0;margin:0}
+    .nav,.dots,.counter,.progress,.hint{display:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="bar"></div>
+<div class="hint">← → chuyển slide · F: toàn màn hình · P: in/PDF</div>
+<div class="stage" id="stage">
+
+  <!-- 1 COVER -->
+  <section class="slide active cover">
+    <div class="kicker">Hướng kỹ thuật · Trình bày sếp</div>
+    <h1>Database &amp; <span style="color:var(--accent)">Microservices</span></h1>
+    <div class="tag">BE riêng (LMS Core) · 2 React SPA · System Storage · PostgreSQL</div>
+    <div class="meta">
+      <span class="pill"><b>PostgreSQL</b>&nbsp;+ pgvector</span>
+      <span class="pill"><b>2 React SPA</b>&nbsp;client</span>
+      <span class="pill"><b>LMS Core</b>&nbsp;BE (NestJS)</span>
+    </div>
+    <div class="foot"><span class="brand">LMS AI</span><span>06/2026</span></div>
+  </section>
+
+  <!-- 2 SƠ ĐỒ TỔNG -->
+  <section class="slide">
+    <div class="kicker">01 · Tổng quan</div>
+    <h2>Hệ thống gồm những gì?</h2>
+    <div class="content">
+      <div class="arch">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div class="layer" style="background:var(--navy);margin:0;flex-direction:column;align-items:flex-start;padding:10px 14px">
+            <span class="t" style="min-width:auto;font-size:13px">Dashboard SPA</span><span class="d">React — quản lý tập trung (admin, GV, CTSV)</span>
+          </div>
+          <div class="layer" style="background:#2a4575;margin:0;flex-direction:column;align-items:flex-start;padding:10px 14px">
+            <span class="t" style="min-width:auto;font-size:13px">Learning Portal SPA</span><span class="d">React — cổng học tập (sinh viên)</span>
+          </div>
+        </div>
+        <div class="arrow">▼ 2 app React riêng · deploy riêng · gọi chung API Gateway</div>
+        <div class="layer" style="background:var(--accent)"><span class="t">API Gateway</span><span class="d">Cổng vào duy nhất · xác thực JWT</span></div>
+        <div class="arrow">▼</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div class="layer" style="background:var(--blue);margin:0"><span class="t">LMS Core BE</span><span class="d">NestJS — backend API, ghi DB, quản lý storage</span></div>
+          <div class="layer" style="background:var(--purple);margin:0"><span class="t">AI Services</span><span class="d">FastAPI — RAG, chấm bài, Risk Score</span></div>
+        </div>
+        <div class="arrow">▼</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+          <div class="layer" style="background:#336791;margin:0;flex-direction:column;align-items:flex-start;padding:10px 14px">
+            <span class="t" style="min-width:auto;font-size:13px">PostgreSQL</span><span class="d">DB + pgvector</span>
+          </div>
+          <div class="layer" style="background:var(--green);margin:0;flex-direction:column;align-items:flex-start;padding:10px 14px">
+            <span class="t" style="min-width:auto;font-size:13px">System Storage</span><span class="d">Video · tài liệu · lưu + phát</span>
+          </div>
+          <div class="layer" style="background:var(--orange);margin:0;flex-direction:column;align-items:flex-start;padding:10px 14px">
+            <span class="t" style="min-width:auto;font-size:13px">Redis</span><span class="d">Cache · Queue</span>
+          </div>
+        </div>
+      </div>
+      <div class="hl-box" style="margin-top:14px;font-size:14px;padding:14px 18px">
+        <b>3 backend service:</b> Gateway (cổng vào) · LMS Core (monolith — não chính) · AI Services (micro — xử lý chậm).<br>
+        2 React SPA chỉ gọi API — không chạm DB, không logic nghiệp vụ.
+      </div>
+    </div>
+    <div class="foot"><span class="brand">LMS AI</span><span>Tổng quan hệ thống</span></div>
+  </section>
+
+  <!-- 3 CLIENT -->
+  <section class="slide">
+    <div class="kicker">02 · Client</div>
+    <h2>2 React SPA — tách app, chung backend</h2>
+    <div class="content">
+      <div class="grid g2" style="margin-top:8px">
+        <div class="card2" style="border-top:4px solid var(--navy)">
+          <h3>📊 Dashboard SPA (React)</h3>
+          <ul>
+            <li>App riêng — repo / deploy riêng</li>
+            <li>Admin, Giảng viên, CTSV</li>
+            <li>Quản lý user, lớp, điểm, upload file, báo cáo</li>
+            <li>Gọi API qua Gateway (axios/fetch + JWT)</li>
+          </ul>
+        </div>
+        <div class="card2" style="border-top:4px solid var(--blue)">
+          <h3>🎓 Learning Portal SPA (React)</h3>
+          <ul>
+            <li>App riêng — repo / deploy riêng</li>
+            <li>Sinh viên: học bài, xem video, làm bài, chat AI</li>
+            <li>UI tối ưu cho người học</li>
+            <li>Cùng API Gateway, cùng LMS Core BE</li>
+          </ul>
+        </div>
+      </div>
+      <div class="hl-box" style="margin-top:14px;font-size:14px;padding:14px 18px">
+        <b>Không dùng Next.js.</b> Client chỉ là static React SPA (Vite/CRA).
+        Backend nằm hẳn ở <b>LMS Core (NestJS)</b> — SPA không có server-side logic.
+      </div>
+    </div>
+    <div class="foot"><span class="brand">LMS AI</span><span>Client — 2 React SPA</span></div>
+  </section>
+
+  <!-- 4 MICROSERVICES -->
+  <section class="slide">
+    <div class="kicker">03 · Microservices</div>
+    <h2>Microservices là gì trong dự án này?</h2>
+    <div class="content scroll">
+      <p class="lead" style="font-size:14px;margin-bottom:8px"><b>Không tách hết</b> thành nhiều service nhỏ. Chỉ tách phần <b>chậm · tốn tài nguyên · cần scale riêng</b> (AI). Phần nghiệp vụ LMS giữ <b>1 backend duy nhất</b> — gọi là <b>Hybrid Microservices</b>.</p>
+      <div class="ms-grid" style="margin-top:6px">
+        <div class="ms" style="background:var(--accent)">
+          <div class="id">SERVICE 1</div>
+          <div class="nm">API Gateway</div>
+          <div class="db">Nginx / NestJS Gateway</div>
+          <p style="font-size:11.5px;margin-top:8px;opacity:.95;line-height:1.35">Cổng vào duy nhất · kiểm tra JWT · chuyển request đúng backend</p>
+        </div>
+        <div class="ms" style="background:var(--blue)">
+          <div class="id">SERVICE 2 · MONOLITH</div>
+          <div class="nm">LMS Core BE</div>
+          <div class="db">NestJS</div>
+          <p style="font-size:11.5px;margin-top:8px;opacity:.95;line-height:1.35">Não chính — user, lớp, điểm, upload, ghi DB, gọi Storage &amp; AI</p>
+        </div>
+        <div class="ms" style="background:var(--purple)">
+          <div class="id">SERVICE 3 · MICRO</div>
+          <div class="nm">AI Services</div>
+          <div class="db">FastAPI</div>
+          <p style="font-size:11.5px;margin-top:8px;opacity:.95;line-height:1.35">RAG, chấm bài, Risk Score — chỉ xử lý AI, trả JSON về LMS</p>
+        </div>
+      </div>
+      <table style="margin-top:10px;font-size:12.5px">
+        <thead><tr><th>Thành phần</th><th>Loại</th><th>Vì sao thiết kế vậy?</th></tr></thead>
+        <tbody>
+          <tr><td><b>2 React SPA</b></td><td>Frontend (không phải service)</td><td>Chỉ hiển thị UI + gọi API — không chạm DB, không logic nghiệp vụ</td></tr>
+          <tr><td><b>LMS Core BE</b></td><td><span class="tag-chip" style="background:var(--blue)">Monolith</span></td><td>Nhiều bảng liên kết chặt (user ↔ lớp ↔ điểm) — cần transaction 1 chỗ, dễ debug</td></tr>
+          <tr><td><b>AI Services</b></td><td><span class="tag-chip" style="background:var(--purple)">Microservice</span></td><td>Gọi LLM chậm (5–30s) — tách ra scale riêng, LMS không bị treo</td></tr>
+          <tr><td><b>API Gateway</b></td><td><span class="tag-chip" style="background:var(--accent)">Gateway</span></td><td>1 địa chỉ API cho 2 SPA · xác thực tập trung · ẩn cấu trúc nội bộ</td></tr>
+        </tbody>
+      </table>
+      <div class="hl-box" style="margin-top:10px;font-size:13px;padding:12px 16px">
+        <b>Quy tắc vàng:</b> SPA chỉ nói với Gateway · Gateway nói với LMS Core · LMS Core mới được ghi PostgreSQL &amp; System Storage · AI chỉ trả kết quả, <u>không tự ghi DB</u>
+      </div>
+    </div>
+    <div class="foot"><span class="brand">LMS AI</span><span>Microservices — kiến trúc hybrid</span></div>
+  </section>
+
+  <!-- 4b LUỒNG REQUEST -->
+  <section class="slide">
+    <div class="kicker">04 · Luồng request</div>
+    <h2>3 ví dụ — request đi qua đâu?</h2>
+    <div class="content scroll">
+      <div class="flow-box">
+        <h4>① Sinh viên đăng nhập &amp; xem điểm <span class="tag-chip" style="background:var(--blue);margin-left:6px">REST · nhanh</span></h4>
+        <p>Chỉ qua LMS Core — không cần AI</p>
+        <div class="flow">
+          <span class="step">Learning SPA</span><span class="arr">→</span>
+          <span class="step">Gateway</span><span class="arr">→</span>
+          <span class="step">LMS Core</span><span class="arr">→</span>
+          <span class="step">PostgreSQL</span><span class="arr">→</span>
+          <span class="step">trả JSON</span>
+        </div>
+      </div>
+      <div class="flow-box">
+        <h4>② Giảng viên upload video bài giảng <span class="tag-chip" style="background:var(--green);margin-left:6px">REST + Storage</span></h4>
+        <p>File lưu System Storage — DB chỉ lưu đường dẫn</p>
+        <div class="flow">
+          <span class="step">Dashboard SPA</span><span class="arr">→</span>
+          <span class="step">Gateway</span><span class="arr">→</span>
+          <span class="step">LMS Core</span><span class="arr">→</span>
+          <span class="step">System Storage</span>
+        </div>
+        <div class="flow" style="margin-top:4px">
+          <span class="step">LMS Core</span><span class="arr">→</span>
+          <span class="step">PostgreSQL</span><span class="step" style="opacity:.8">(lưu storage_path)</span><span class="arr">→</span>
+          <span class="step">SV xem qua URL</span>
+        </div>
+      </div>
+      <div class="flow-box">
+        <h4>③ Sinh viên chat AI / nộp bài chấm tự động <span class="tag-chip" style="background:var(--purple);margin-left:6px">REST + Queue</span></h4>
+        <p>Việc AI chậm — LMS đẩy vào hàng đợi, AI xử lý nền</p>
+        <div class="flow">
+          <span class="step">Learning SPA</span><span class="arr">→</span>
+          <span class="step">Gateway</span><span class="arr">→</span>
+          <span class="step">LMS Core</span><span class="arr">→</span>
+          <span class="step">Redis Queue</span><span class="arr">→</span>
+          <span class="step">AI Service</span>
+        </div>
+        <div class="flow" style="margin-top:4px">
+          <span class="step">AI đọc pgvector</span><span class="arr">→</span>
+          <span class="step">trả JSON</span><span class="arr">→</span>
+          <span class="step">LMS ghi PostgreSQL</span><span class="arr">→</span>
+          <span class="step">SPA nhận kết quả</span>
+        </div>
+      </div>
+      <div class="hl-box" style="margin-top:8px;font-size:13px;padding:12px 16px">
+        <b>Tóm lại:</b> Mọi request từ browser đều qua <b>Gateway</b>. LMS Core là trung tâm điều phối. AI &amp; Storage là "công nhân" — LMS gọi khi cần.
+      </div>
+    </div>
+    <div class="foot"><span class="brand">LMS AI</span><span>Luồng request thực tế</span></div>
+  </section>
+
+  <!-- 4 POSTGRESQL -->
+  <section class="slide">
+    <div class="kicker">05 · Database</div>
+    <h2>PostgreSQL + pgvector</h2>
+    <div class="content">
+      <p class="lead" style="font-size:15px"><b>1 database duy nhất</b> cho toàn hệ thống. Bật extension <b>pgvector</b> để lưu vector AI ngay trong PostgreSQL — không cần database vector riêng.</p>
+      <table style="margin-top:12px">
+        <thead><tr><th>Loại dữ liệu</th><th>Lưu ở đâu trong PostgreSQL</th><th>Ai ghi</th></tr></thead>
+        <tbody>
+          <tr><td>User, lớp, điểm, dự án…</td><td>Bảng quan hệ thông thường</td><td><b>LMS Core</b></td></tr>
+          <tr><td>Embedding AI (RAG)</td><td>Bảng <code>embeddings</code> + cột <code>vector(1536)</code></td><td>LMS Core ghi · AI đọc</td></tr>
+          <tr><td>Đường dẫn file/video</td><td>Cột <code>storage_path</code> trỏ sang System Storage</td><td><b>LMS Core</b></td></tr>
+        </tbody>
+      </table>
+      <div class="hl-box" style="margin-top:14px;font-size:14px;padding:14px 18px">
+        <b>Quy tắc:</b> File video <u>không</u> nằm trong PostgreSQL — chỉ lưu đường dẫn.
+        AI Service <u>không</u> INSERT/UPDATE bảng nghiệp vụ — chỉ trả kết quả, LMS Core mới ghi.
+      </div>
+    </div>
+    <div class="foot"><span class="brand">LMS AI</span><span>PostgreSQL + pgvector</span></div>
+  </section>
+
+  <!-- 6 SYSTEM STORAGE -->
+  <section class="slide">
+    <div class="kicker">06 · System Storage</div>
+    <h2>Lưu trữ &amp; phát video — 2 lựa chọn</h2>
+    <div class="content">
+      <p class="lead" style="font-size:14px"><b>System Storage</b> tách khỏi PostgreSQL — chỉ lưu file (video, tài liệu). LMS Core ghi <code>storage_path</code>, SPA phát qua URL.</p>
+      <table style="margin-top:10px;font-size:13px">
+        <thead><tr><th>Lựa chọn</th><th>Mô tả</th><th>Phù hợp khi</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="tag-chip" style="background:var(--green)">NAS tự build</span></td>
+            <td>Synology / QNAP tại trường · HTTP phát MP4</td>
+            <td>Dữ liệu trong trường · <b>rẻ nhất về TCO</b> · kho chính</td>
+          </tr>
+          <tr>
+            <td><span class="tag-chip" style="background:var(--accent)">Cloud bên thứ 3</span></td>
+            <td>Viettel OBS · FPT Cloud · VNG · AWS S3</td>
+            <td>CDN phát ra ngoài · backup offsite · không có phòng server</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="hl-box" style="margin-top:12px;font-size:13px;padding:12px 16px">
+        Code dùng <code>StorageAdapter</code> — đổi NAS ↔ Cloud qua config <code>STORAGE_TYPE=nas|s3</code>, không sửa LMS Core.
+      </div>
+    </div>
+    <div class="foot"><span class="brand">LMS AI</span><span>System Storage</span></div>
+  </section>
+
+  <!-- 6b CHI PHÍ STORAGE -->
+  <section class="slide">
+    <div class="kicker">07 · Chi phí lưu trữ</div>
+    <h2>Ước tính chi phí System Storage</h2>
+    <div class="content scroll">
+      <p class="sub" style="margin-top:0;font-size:13px"><b>Nguyên tắc:</b> NAS tự build — mua 1 lần, <b>càng nhiều TB càng rẻ/TB</b>. Cloud thuê — trả theo GB/tháng <b>mãi mãi</b>, scale lên thì tổng chi phí tăng tuyến tính, <u>không bao giờ rẻ hơn NAS</u> về dài hạn.</p>
+      <table style="margin-top:8px;font-size:12.5px">
+        <thead>
+          <tr><th>Phương án</th><th>Capex (1 lần)</th><th>Opex/tháng</th><th>Chi phí/TB</th><th>Ghi chú</th></tr>
+        </thead>
+        <tbody>
+          <tr style="background:#eef7ee">
+            <td><b>NAS — 4 TB</b><br><small>DS923+ · 2×4TB RAID</small></td>
+            <td class="c"><b>~28–35 tr</b></td>
+            <td class="c">~0,3 tr</td>
+            <td class="c"><b>~7–9 tr/TB</b><br><small>một lần</small></td>
+            <td>Khởi điểm · đủ 1–2 TB học liệu</td>
+          </tr>
+          <tr style="background:#eef7ee">
+            <td><b>NAS — 12 TB</b><br><small>thêm ổ · cùng khung</small></td>
+            <td class="c"><b>~40–50 tr</b></td>
+            <td class="c">~0,4 tr</td>
+            <td class="c"><b>~3,5–4 tr/TB</b><br><small>một lần</small></td>
+            <td>Mở rộng chỉ mua ổ — rẻ hơn nhiều/TB</td>
+          </tr>
+          <tr style="background:#eef7ee">
+            <td><b>NAS — 20 TB+</b><br><small>rack / nhiều bay</small></td>
+            <td class="c"><b>~55–70 tr</b></td>
+            <td class="c">~0,5 tr</td>
+            <td class="c"><b>~2,5–3,5 tr/TB</b><br><small>một lần</small></td>
+            <td>Quy mô lớn — NAS càng lợi thế</td>
+          </tr>
+          <tr>
+            <td><b>Cloud VN</b><br><small>Viettel OBS / FPT / VNG</small></td>
+            <td class="c">0</td>
+            <td class="c"><b>~0,5–0,8 tr/TB</b></td>
+            <td class="c"><b>~6–10 tr/TB/năm</b><br><small>trả mãi</small></td>
+            <td>+ egress phát video ~0,2–0,5 tr/tháng</td>
+          </tr>
+          <tr>
+            <td><b>AWS S3 + CDN</b></td>
+            <td class="c">0</td>
+            <td class="c"><b>~1,5–2,5 tr/TB</b></td>
+            <td class="c"><b>~18–30 tr/TB/năm</b></td>
+            <td>Đắt nhất · ít ưu tiên VN</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="grid g3" style="margin-top:10px;font-size:12.5px">
+        <div class="card2" style="text-align:center;padding:12px;border-top:3px solid var(--green)">
+          <h3 style="font-size:14px">TCO 3 năm · 2 TB</h3>
+          <p style="font-size:11px;color:var(--grey)">NAS ~30 tr + opex</p>
+          <p style="font-size:20px;font-weight:800;color:var(--green)">~31–32 tr</p>
+          <p style="font-size:11px;color:var(--grey)">Cloud VN ~1,2 tr/th × 36</p>
+          <p style="font-size:16px;font-weight:700;color:var(--navy)">~43–50 tr</p>
+        </div>
+        <div class="card2" style="text-align:center;padding:12px;border-top:3px solid var(--green)">
+          <h3 style="font-size:14px">TCO 5 năm · 5 TB</h3>
+          <p style="font-size:11px;color:var(--grey)">NAS ~45 tr + opex</p>
+          <p style="font-size:20px;font-weight:800;color:var(--green)">~47–48 tr</p>
+          <p style="font-size:11px;color:var(--grey)">Cloud VN ~3 tr/th × 60</p>
+          <p style="font-size:16px;font-weight:700;color:var(--navy)">~180–200 tr</p>
+        </div>
+        <div class="card2" style="text-align:center;padding:12px;border-top:3px solid var(--accent)">
+          <h3 style="font-size:14px">Cloud chọn khi nào?</h3>
+          <p style="font-size:13px;text-align:left;margin-top:6px"><b>Không phải vì rẻ</b> — mà vì: chưa có ngân sách mua HW · cần CDN toàn quốc · không có phòng server · triển khai gấp</p>
+        </div>
+      </div>
+      <div class="hl-box" style="margin-top:10px;font-size:13px;padding:12px 16px">
+        <b>Đề xuất:</b> Lưu trữ chính dùng <b>NAS</b> (rẻ nhất về TCO, dữ liệu trong trường).
+        Cloud chỉ bổ sung khi cần <b>CDN phát video ra ngoài</b> hoặc <b>backup offsite</b> — không thay NAS làm kho chính.
+      </div>
+    </div>
+    <div class="foot"><span class="brand">LMS AI</span><span>Chi phí lưu trữ</span></div>
+  </section>
+
+  <!-- 8 GIAO TIẾP -->
+  <section class="slide">
+    <div class="kicker">08 · Giao tiếp</div>
+    <h2>Service nói với nhau bằng gì?</h2>
+    <div class="content scroll">
+      <table style="font-size:12.5px">
+        <thead><tr><th>Cách giao tiếp</th><th>Công nghệ</th><th>Ai gọi ai</th><th>Ví dụ</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b style="color:var(--blue)">① REST (đồng bộ)</b></td>
+            <td>HTTP + JSON</td>
+            <td>SPA → Gateway → LMS Core<br><small>LMS Core → AI (khi cần ngay)</small></td>
+            <td>Đăng nhập, CRUD lớp/điểm, lấy URL video</td>
+          </tr>
+          <tr>
+            <td><b style="color:var(--orange)">② Queue (bất đồng bộ)</b></td>
+            <td>Redis + BullMQ</td>
+            <td>LMS Core → Queue → AI Service</td>
+            <td>Chấm bài AI, index embedding tài liệu — chờ 10–60s</td>
+          </tr>
+          <tr>
+            <td><b style="color:var(--green)">③ WebSocket (realtime)</b></td>
+            <td>WS qua Gateway</td>
+            <td>SPA ↔ LMS Core</td>
+            <td>Kanban kéo thả task, thông báo realtime</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="grid g2" style="margin-top:10px;font-size:12.5px">
+        <div class="card2" style="border-top:3px solid var(--blue)">
+          <h3>REST — dùng nhiều nhất</h3>
+          <p>Request → chờ response → hiển thị. Phù hợp thao tác nhanh (&lt;2s). SPA <u>không</u> gọi thẳng AI hay DB.</p>
+        </div>
+        <div class="card2" style="border-top:3px solid var(--orange)">
+          <h3>Queue — khi AI chậm</h3>
+          <p>LMS nhận request → trả "đang xử lý" → AI làm nền → LMS cập nhật DB → SPA poll/WebSocket nhận kết quả.</p>
+        </div>
+      </div>
+      <div class="hl-box" style="margin-top:10px;font-size:13px;padding:12px 16px">
+        <b>Sơ đồ tổng:</b> Browser → <b>Gateway</b> → <b>LMS Core</b> → PostgreSQL / System Storage / Redis Queue → <b>AI</b> (nếu cần)<br>
+        Không có đường tắt: SPA ✗→ AI · SPA ✗→ PostgreSQL · AI ✗→ ghi DB nghiệp vụ
+      </div>
+    </div>
+    <div class="foot"><span class="brand">LMS AI</span><span>Giao tiếp giữa các service</span></div>
+  </section>
+
+  <!-- 6 MỞ RỘNG -->
+  <section class="slide">
+    <div class="kicker">09 · Mở rộng</div>
+    <h2>Scale từng phần — không scale cả cụm</h2>
+    <div class="content">
+      <p class="sub" style="margin-top:0;font-size:13px">Ưu điểm microservices: khi traffic tăng, chỉ scale <b>phần bị nghẽn</b> — không cần nhân đôi toàn bộ hệ thống.</p>
+      <table style="font-size:12.5px;margin-top:6px">
+        <thead><tr><th>Thành phần</th><th>Khi nào cần scale</th><th>Cách làm</th></tr></thead>
+        <tbody>
+          <tr><td><b>LMS Core + Gateway</b></td><td>Nhiều user đăng nhập / CRUD cùng lúc</td><td>Thêm instance ×2, ×3 sau Load Balancer · session Redis</td></tr>
+          <tr><td><b>AI Services</b></td><td>Nhiều người chat AI / chấm bài đồng thời</td><td>Thêm container AI riêng — <u>LMS Core không cần scale</u></td></tr>
+          <tr><td><b>PostgreSQL</b></td><td>Truy vấn đọc chậm</td><td>Read-replica · tune index pgvector</td></tr>
+          <tr><td><b>System Storage</b></td><td>Hết dung lượng / nhiều người xem video</td><td>NAS: thêm ổ · Cloud CDN: tăng bandwidth</td></tr>
+          <tr><td><b>React SPA</b></td><td>Traffic frontend cao</td><td>Host static Nginx/CDN — 2 app scale độc lập</td></tr>
+        </tbody>
+      </table>
+      <div class="hl-box" style="margin-top:12px;font-size:13px;padding:12px 16px">
+        <b>Ví dụ thực tế:</b> 500 SV nộp bài AI cùng lúc → chỉ scale <b>AI Services + Redis Queue</b>.
+        LMS Core &amp; PostgreSQL giữ nguyên — vì AI đã tách riêng từ đầu.
+      </div>
+    </div>
+    <div class="foot"><span class="brand">LMS AI</span><span>Mở rộng</span></div>
+  </section>
+
+  <!-- 7 KẾT LUẬN -->
+  <section class="slide cover">
+    <div class="kicker">10 · Tóm tắt</div>
+    <h1 style="font-size:clamp(24px,3.5vw,40px)">Đề xuất kỹ thuật</h1>
+    <div class="content" style="margin-top:10px">
+      <table style="font-size:14px">
+        <tbody>
+          <tr><td class="c" style="width:36px;font-weight:800;color:var(--accent)">1</td><td><b>Hybrid Microservices:</b> LMS Core (monolith) + AI (micro) + Gateway — SPA không phải service</td></tr>
+          <tr><td class="c" style="font-weight:800;color:var(--accent)">2</td><td><b>2 React SPA</b> → Gateway → LMS Core — mọi request đi qua 1 cổng</td></tr>
+          <tr><td class="c" style="font-weight:800;color:var(--accent)">3</td><td><b>PostgreSQL + pgvector</b> — 1 DB, LMS Core là người duy nhất ghi</td></tr>
+          <tr><td class="c" style="font-weight:800;color:var(--accent)">4</td><td><b>System Storage:</b> NAS chính · Cloud chỉ CDN/backup</td></tr>
+          <tr><td class="c" style="font-weight:800;color:var(--accent)">5</td><td><b>REST + Queue + WebSocket</b> — AI chậm qua Queue, không block LMS</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="foot"><span class="brand">LMS AI</span><span>lms-ai-nu.vercel.app</span></div>
+  </section>
+
+</div>
+
+<div class="counter"><span id="cur">1</span> / <span id="tot">9</span></div>
+<div class="dots" id="dots"></div>
+<div class="nav"><button onclick="go(-1)">‹</button><button onclick="go(1)">›</button></div>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  let i=0;
+  const bar=document.getElementById('bar'),cur=document.getElementById('cur'),
+        tot=document.getElementById('tot'),dots=document.getElementById('dots');
+  tot.textContent=slides.length;
+  slides.forEach((_,k)=>{const d=document.createElement('i');d.onclick=()=>show(k);dots.appendChild(d);});
+  const dotEls=[...dots.children];
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+    dotEls.forEach((d,k)=>d.classList.toggle('on',k===i));
+    bar.style.width=((i+1)/slides.length*100)+'%';
+    cur.textContent=i+1;
+  }
+  function go(d){show(i+d);}
+  show(0);
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){go(1);e.preventDefault();}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){go(-1);}
+    else if(e.key==='Home'){show(0);}else if(e.key==='End'){show(slides.length-1);}
+    else if(e.key.toLowerCase()==='f'){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}
+    else if(e.key.toLowerCase()==='p'){window.print();}
+  });
+  document.getElementById('stage').addEventListener('click',e=>{
+    if(e.target.closest('button')||e.target.closest('a'))return;
+    const x=e.clientX/window.innerWidth; if(x>0.6)go(1); else if(x<0.4)go(-1);
+  });
+</script>
+</body>
+</html>

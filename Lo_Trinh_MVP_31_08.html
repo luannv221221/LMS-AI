@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lộ trình MVP – Go-live 31/08/2026</title>
+<style>
+  :root{
+    --navy:#1f3864; --blue:#2e5496; --accent:#2e75b6; --green:#2e8b3d; --greenBg:#eaf6ec;
+    --orange:#e0781f; --purple:#7030a0; --teal:#0e8a8a; --red:#c0392b;
+    --ink:#1d2737; --muted:#697384; --line:#e2e8f1; --bg:#f4f7fb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);padding:24px}
+  .canvas{width:1440px;margin:0 auto;background:#fff;border-radius:18px;padding:30px 34px;box-shadow:0 20px 60px rgba(20,40,80,.12)}
+  .head{text-align:center;margin-bottom:6px}
+  .head h1{font-size:34px;font-weight:900;color:#15233b;letter-spacing:-.4px}
+  .head h1 .d{color:var(--red)}
+  .head p{margin-top:7px;font-size:16px;color:var(--muted)}
+  .pills{display:flex;gap:9px;justify-content:center;margin-top:11px;flex-wrap:wrap}
+  .pill{font-size:13px;font-weight:700;padding:5px 13px;border-radius:999px;background:#eef4fc;color:var(--blue);border:1px solid #d6e3f5}
+  .pill.ok{background:var(--greenBg);color:var(--green);border-color:#bfe2c4}
+
+  .timeline{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:22px 0 6px}
+  .sp{border:1px solid var(--line);border-top:5px solid var(--c);border-radius:13px;padding:12px 13px;background:#fff;display:flex;flex-direction:column;min-height:218px}
+  .sp .wk{font-size:11.5px;font-weight:800;color:var(--c);letter-spacing:.04em}
+  .sp .dt{font-size:12px;color:var(--muted);margin:1px 0 7px}
+  .sp h3{font-size:15px;color:#16202f;line-height:1.18;margin-bottom:8px}
+  .sp ul{list-style:none;display:flex;flex-direction:column;gap:5px;margin-top:auto}
+  .sp ul li{font-size:12px;color:#37404f;line-height:1.3;padding-left:13px;position:relative}
+  .sp ul li::before{content:"›";position:absolute;left:0;color:var(--c);font-weight:800}
+  .sp .ms{margin-top:9px;font-size:11px;font-weight:800;color:#fff;background:var(--c);border-radius:6px;padding:3px 8px;text-align:center}
+
+  .barwrap{margin:8px 0 20px;background:#eef2f8;border-radius:999px;height:12px;position:relative;overflow:hidden}
+  .bar{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--green))}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:6px}
+  .panel{border:1px solid var(--line);border-radius:14px;padding:15px 17px}
+  .panel h2{font-size:16px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .panel.in h2{color:var(--green)} .panel.out h2{color:var(--muted)} .panel.cap h2{color:var(--navy)}
+  .panel ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+  .panel ul li{font-size:13px;line-height:1.34;padding-left:20px;position:relative;color:#36404f}
+  .panel.in ul li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:900}
+  .panel.out ul li::before{content:"→";position:absolute;left:0;color:var(--muted);font-weight:900}
+  .cap .row{display:flex;justify-content:space-between;font-size:13.5px;padding:6px 0;border-bottom:1px dashed var(--line)}
+  .cap .row b{color:var(--navy)}
+  .cap .verdict{margin-top:11px;background:var(--greenBg);border:1px solid #bfe2c4;border-radius:10px;padding:10px 12px;
+    font-size:13.5px;color:#1f6b2c;font-weight:700;line-height:1.4}
+  .foot{margin-top:18px;display:flex;justify-content:space-between;color:var(--muted);font-size:12.5px}
+  .foot b{color:#15233b}
+  @media print{body{background:#fff;padding:0}.canvas{box-shadow:none;width:100%}@page{size:landscape}}
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="head">
+    <h1>LỘ TRÌNH MVP — GO-LIVE <span class="d">31/08/2026</span></h1>
+    <p>Hệ thống LMS AI (v2) · Bản tối thiểu khả dụng — chạy thật, dùng được</p>
+    <div class="pills">
+      <span class="pill">⏱️ 11 tuần (16/06 → 31/08)</span>
+      <span class="pill">🔁 5 sprint + tuần Go-live</span>
+      <span class="pill">👥 5 dev full-stack + PM</span>
+      <span class="pill ok">✅ Khả thi · dự phòng ~35%</span>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div class="sp" style="--c:var(--navy)">
+      <div class="wk">SPRINT 1</div><div class="dt">16/06 – 29/06</div>
+      <h3>Nền tảng &amp; Khởi tạo di trú</h3>
+      <ul><li>Hạ tầng Docker, CI/CD</li><li>Auth · RBAC · API Gateway</li><li>Ánh xạ schema v1→v2</li></ul>
+    </div>
+    <div class="sp" style="--c:var(--blue)">
+      <div class="wk">SPRINT 2</div><div class="dt">30/06 – 13/07</div>
+      <h3>Lõi lớp học &amp; ETL dữ liệu</h3>
+      <ul><li>Lớp, lịch, điểm danh</li><li>Chuẩn hóa môn (base_subject_id)</li><li>Pipeline ETL di trú</li></ul>
+      <div class="ms">M1 · Nền tảng xong</div>
+    </div>
+    <div class="sp" style="--c:var(--orange)">
+      <div class="wk">SPRINT 3</div><div class="dt">14/07 – 27/07</div>
+      <h3>Tự động hóa CTSV</h3>
+      <ul><li>Điểm rèn luyện (process-daily)</li><li>Phân loại 4 nhóm A–D</li><li>Thông báo tự động</li></ul>
+      <div class="ms">M2 · CTSV hoạt động</div>
+    </div>
+    <div class="sp" style="--c:var(--teal)">
+      <div class="wk">SPRINT 4</div><div class="dt">28/07 – 10/08</div>
+      <h3>AI (Claude API)</h3>
+      <ul><li>Risk Score — cảnh báo sớm</li><li>Trợ giảng RAG (Qdrant)</li><li>Dashboard cơ bản</li></ul>
+      <div class="ms">M3 · AI hoạt động</div>
+    </div>
+    <div class="sp" style="--c:var(--purple)">
+      <div class="wk">SPRINT 5</div><div class="dt">11/08 – 24/08</div>
+      <h3>Hoàn thiện &amp; UAT</h3>
+      <ul><li>Đối soát di trú dữ liệu</li><li>UAT với CTSV/GV</li><li>Sửa lỗi, tối ưu</li></ul>
+      <div class="ms">M4 · Sẵn sàng go-live</div>
+    </div>
+    <div class="sp" style="--c:var(--red)">
+      <div class="wk">TUẦN 11</div><div class="dt">25/08 – 31/08</div>
+      <h3>Cutover &amp; Go-live</h3>
+      <ul><li>Di trú chính thức</li><li>Chuyển người dùng sang v2</li><li>Hypercare</li></ul>
+      <div class="ms">🚀 GO-LIVE 31/08</div>
+    </div>
+  </div>
+
+  <div class="barwrap"><div class="bar" style="width:100%"></div></div>
+
+  <div class="cols">
+    <div class="panel in">
+      <h2>✅ Trong MVP (kịp 31/08)</h2>
+      <ul>
+        <li>Auth/RBAC, API Gateway, hạ tầng</li>
+        <li><b>Di trú dữ liệu v1 → v2</b></li>
+        <li>Lớp học, lịch, điểm danh, chuẩn hóa môn</li>
+        <li>Điểm rèn luyện + <b>phân loại 4 nhóm A–D</b></li>
+        <li><b>AI:</b> Risk Score + Trợ giảng RAG (dùng API, không cần GPU)</li>
+        <li>Dashboard cơ bản + thông báo</li>
+      </ul>
+    </div>
+    <div class="panel out">
+      <h2>→ Pha 2 (sau 31/08)</h2>
+      <ul>
+        <li><b>Module Khảo thi</b> (kỳ thi, ngân hàng câu hỏi, đề, chấm, chứng chỉ)</li>
+        <li><b>Quản lý Dự án</b> (Kanban/Scrum realtime)</li>
+        <li>AI nâng cao: chấm bài tự luận, AI Project Agent, tái phân nhóm động</li>
+        <li>E-learning đầy đủ, One Gate (Rika), Chăm sóc sinh viên</li>
+        <li>Tích hợp Lark/Base, coi thi tự động</li>
+      </ul>
+    </div>
+    <div class="panel cap">
+      <h2>📐 Năng lực &amp; tính khả thi</h2>
+      <div class="row"><span>Thời gian</span><b>11 tuần</b></div>
+      <div class="row"><span>Năng lực 5 dev (hiệu dụng)</span><b>~185–200 ng-ngày</b></div>
+      <div class="row"><span>Khối lượng MVP</span><b>~126 ng-ngày</b></div>
+      <div class="row"><span>Dự phòng còn lại</span><b style="color:var(--green)">~35%</b></div>
+      <div class="verdict">✅ MVP KHẢ THI THOẢI MÁI đến 31/08 — 5 dev (Phước hỗ trợ PM) cho dự phòng ~35%, có thể kéo sớm 1–2 hạng mục Pha 2 nếu tiến độ tốt.</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span><b>LMS AI</b> · MVP Go-live 31/08/2026 · Pha 2 mở rộng sau đó</span>
+    <span>Mẹo: <b>Ctrl/Cmd + P</b> để lưu PDF · hoặc chụp màn hình</span>
+  </div>
+</div>
+</body>
+</html>

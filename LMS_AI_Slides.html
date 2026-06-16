@@ -83,9 +83,9 @@
   .arrow{text-align:center;color:var(--grey);font-size:13px;line-height:.4;margin:-2px 0}
   /* gantt */
   .gantt{margin-top:8px;font-size:12.5px}
-  .gantt .hd{display:grid;grid-template-columns:200px repeat(9,1fr);gap:4px;margin-bottom:5px}
+  .gantt .hd{display:grid;grid-template-columns:200px repeat(6,1fr);gap:4px;margin-bottom:5px}
   .gantt .hd .s{text-align:center;color:#fff;font-weight:700;border-radius:6px;padding:5px 0}
-  .gantt .rw{display:grid;grid-template-columns:200px repeat(9,1fr);gap:4px;margin-bottom:5px;align-items:center}
+  .gantt .rw{display:grid;grid-template-columns:200px repeat(6,1fr);gap:4px;margin-bottom:5px;align-items:center}
   .gantt .rw .nm{font-weight:600;color:var(--ink);font-size:13px}
   .gantt .cell{height:18px;border-radius:5px;background:#eef2f8}
   .legend{display:flex;gap:16px;margin-top:12px;font-size:13px;color:var(--grey);flex-wrap:wrap}
@@ -143,7 +143,7 @@
     <div class="tag">Tự động hóa Quản lý &amp; Hỗ trợ Sinh viên (CTSV)</div>
     <div class="meta">
       <span class="pill">Từ&nbsp;<b>LMS v1 (NestJS)</b>&nbsp;→ v2</span>
-      <span class="pill"><b>18</b>&nbsp;tuần · <b>3</b>&nbsp;giai đoạn</span>
+      <span class="pill">MVP&nbsp;<b>Go-live 31/08</b>&nbsp;· 11 tuần</span>
       <span class="pill">Mục tiêu&nbsp;<b>giảm 80%</b>&nbsp;tác vụ thủ công</span>
       <span class="pill">Kiến trúc&nbsp;<b>Hybrid + AI</b></span>
     </div>
@@ -175,7 +175,7 @@
         <div class="stat"><div class="big">80%</div><div class="lbl">Giảm tác vụ thủ công cho CTSV &amp; giảng viên</div></div>
         <div class="stat" style="background:linear-gradient(135deg,#548235,#7DB046)"><div class="big">≥90%</div><div class="lbl">Độ chính xác phân loại &amp; chấm bài AI</div></div>
         <div class="stat" style="background:linear-gradient(135deg,#7030A0,#9B59B6)"><div class="big">≥2&nbsp;tuần</div><div class="lbl">Cảnh báo sớm sinh viên nguy cơ</div></div>
-        <div class="stat" style="background:linear-gradient(135deg,#C55A11,#E8862E)"><div class="big">18&nbsp;tuần</div><div class="lbl">Go-live theo 3 giai đoạn</div></div>
+        <div class="stat" style="background:linear-gradient(135deg,#C55A11,#E8862E)"><div class="big">31/08</div><div class="lbl">Go-live MVP (11 tuần · 5 sprint)</div></div>
       </div>
       <p class="sub">Đo lường liên tục qua KPI: tỷ lệ tự động hóa, độ chính xác AI, uptime ≥ 99,5%, thời gian phản hồi &lt; 2s.</p>
     </div>
@@ -290,7 +290,7 @@
           <tr><td colspan="3" style="text-align:right;font-weight:800;color:var(--navy);background:#e9f0fb">TỔNG NỖ LỰC PHÁT TRIỂN</td><td class="c" style="font-weight:800;color:var(--navy);background:#e9f0fb">236</td></tr>
         </tbody>
       </table>
-      <p class="sub" style="margin-top:10px">1 người-ngày = 1 lập trình viên/ngày. Các nhóm chạy <b>song song</b> → thời gian lịch 18 tuần. Khuyến nghị cộng <b>+15–20%</b> dự phòng kiểm thử &amp; rủi ro.</p>
+      <p class="sub" style="margin-top:10px">Đây là khối lượng <b>tổng thể (MVP + Pha 2)</b>. MVP (~126 ng-ngày) làm trong 11 tuần đến <b>31/08</b>; phần còn lại thuộc Pha 2. 1 người-ngày = 1 lập trình viên/ngày.</p>
     </div>
     <div class="foot"><span class="brand">LMS AI</span><span>Chức năng &amp; ước lượng</span></div>
   </section>
@@ -354,38 +354,40 @@
 
   <!-- 8. LỘ TRÌNH (PHASES) -->
   <section class="slide">
-    <div class="kicker">06 · Lộ trình</div>
-    <h2>3 Giai đoạn · 18 tuần</h2>
+    <div class="kicker">06 · Lộ trình MVP</div>
+    <h2>MVP · 11 tuần · Go-live 31/08/2026</h2>
     <div class="content">
       <div class="grid g3">
         <div class="phase" style="background:linear-gradient(160deg,#2E5496,#3B6BB5)">
-          <div class="ph">Giai đoạn 1 · Tuần 1–6</div><h3>Nền tảng &amp; Hạ tầng</h3><div class="wk">Sprint 1.1 → 1.3</div>
-          <ul><li>Docker, CI/CD, migration, JWT</li><li>API Gateway, vận hành lớp, điểm danh</li><li>Schema &amp; module Quản lý Dự án</li></ul>
+          <div class="ph">S1–S2 · 16/06 → 13/07</div><h3>Nền tảng &amp; Lớp học</h3><div class="wk">Sprint 1 → 2</div>
+          <ul><li>Hạ tầng, Auth/RBAC, API Gateway</li><li>Lớp học, điểm danh, chuẩn hóa môn</li><li>Ánh xạ &amp; ETL di trú v1→v2</li></ul>
         </div>
-        <div class="phase" style="background:linear-gradient(160deg,#548235,#6FA33F)">
-          <div class="ph">Giai đoạn 2 · Tuần 7–12</div><h3>Tự động hóa CTSV</h3><div class="wk">Sprint 2.1 → 2.3</div>
-          <ul><li>Kanban/Scrum realtime WebSocket</li><li>Phân loại tự động 4 nhóm A–D</li><li>Tích hợp Lark/Base, bàn giao</li></ul>
+        <div class="phase" style="background:linear-gradient(160deg,#C55A11,#E8862E)">
+          <div class="ph">S3 · 14/07 → 27/07</div><h3>Tự động hóa CTSV</h3><div class="wk">Sprint 3</div>
+          <ul><li>Điểm rèn luyện (process-daily)</li><li>Phân loại tự động 4 nhóm A–D</li><li>Thông báo tự động</li></ul>
         </div>
         <div class="phase" style="background:linear-gradient(160deg,#7030A0,#9B59B6)">
-          <div class="ph">Giai đoạn 3 · Tuần 13–18</div><h3>AI &amp; LLM Services</h3><div class="wk">Sprint 3.1 → 3.3</div>
-          <ul><li>FastAPI, Qdrant, module RAG</li><li>AI Project Agent, chấm bài</li><li>Risk Score &amp; dashboard dự báo</li></ul>
+          <div class="ph">S4–S5 · 28/07 → 24/08</div><h3>AI &amp; Hoàn thiện</h3><div class="wk">Sprint 4 → 5</div>
+          <ul><li>Risk Score + Trợ giảng RAG (Claude API)</li><li>Dashboard cơ bản</li><li>Đối soát di trú, UAT, sửa lỗi</li></ul>
         </div>
       </div>
+      <div style="margin-top:14px;background:linear-gradient(135deg,#a01f1f,#c0392b);color:#fff;border-radius:12px;padding:12px 18px;text-align:center;font-weight:800;font-size:16px">
+        🚀 Tuần 11 (25/08 → 31/08): Cutover &amp; Go-live MVP + Hypercare
+      </div>
     </div>
-    <div class="foot"><span class="brand">LMS AI</span><span>Lộ trình triển khai</span></div>
+    <div class="foot"><span class="brand">LMS AI</span><span>Lộ trình MVP</span></div>
   </section>
 
   <!-- 9. GANTT -->
   <section class="slide">
-    <div class="kicker">06 · Tiến độ</div>
-    <h2>Sơ đồ Gantt theo 9 Sprint</h2>
+    <div class="kicker">06 · Tiến độ MVP</div>
+    <h2>Sơ đồ Gantt — 5 Sprint + Go-live</h2>
     <div class="content">
       <div class="gantt" id="gantt"></div>
       <div class="legend">
-        <span><i class="dot" style="background:var(--blue)"></i> GĐ 1 – Nền tảng</span>
-        <span><i class="dot" style="background:var(--green)"></i> GĐ 2 – CTSV</span>
-        <span><i class="dot" style="background:var(--purple)"></i> GĐ 3 – AI</span>
-        <span>● Cột mốc: M1 (T6) · M2 (T12) · M3 di trú thử (T16) · M4 Cutover &amp; Go-live v2 (T18)</span>
+        <span><i class="dot" style="background:var(--blue)"></i> Phát triển theo sprint</span>
+        <span><i class="dot" style="background:var(--red)"></i> Cutover &amp; Go-live</span>
+        <span>● Cột mốc: M1 (13/07) · M2 (27/07) · M3 (10/08) · M4 UAT (24/08) · 🚀 Go-live (31/08)</span>
       </div>
     </div>
     <div class="foot"><span class="brand">LMS AI</span><span>Gantt sprint</span></div>
@@ -394,23 +396,24 @@
   <!-- 10. NHÂN SỰ -->
   <section class="slide">
     <div class="kicker">07 · Nhân sự triển khai</div>
-    <h2>Đội dự án: 1 PM + 4 Dev full-stack</h2>
+    <h2>Đội dự án: 1 PM + 5 Dev full-stack</h2>
     <div class="content">
-      <div class="grid g4" style="margin-bottom:16px">
+      <div class="grid" style="grid-template-columns:repeat(5,1fr);margin-bottom:16px">
         <div class="card2" style="border-top:4px solid var(--blue);text-align:center"><div style="font-size:22px">👨‍💻</div><h3 style="margin-bottom:2px">Hoàng</h3><p>Full-stack Dev</p></div>
         <div class="card2" style="border-top:4px solid var(--green);text-align:center"><div style="font-size:22px">👨‍💻</div><h3 style="margin-bottom:2px">Dương</h3><p>Full-stack Dev</p></div>
         <div class="card2" style="border-top:4px solid var(--purple);text-align:center"><div style="font-size:22px">👨‍💻</div><h3 style="margin-bottom:2px">Cao</h3><p>Full-stack Dev</p></div>
         <div class="card2" style="border-top:4px solid var(--orange);text-align:center"><div style="font-size:22px">👨‍💻</div><h3 style="margin-bottom:2px">Khoa</h3><p>Full-stack Dev</p></div>
+        <div class="card2" style="border-top:4px solid var(--teal);text-align:center"><div style="font-size:22px">🧩</div><h3 style="margin-bottom:2px">Phước</h3><p>Full-stack Dev<br>+ hỗ trợ PM</p></div>
       </div>
       <table>
-        <thead><tr><th>Giai đoạn</th><th>Gợi ý phân luồng cho 4 dev (linh hoạt, luân phiên)</th></tr></thead>
+        <thead><tr><th>Sprint</th><th>Gợi ý phân luồng cho 5 dev (linh hoạt, luân phiên)</th></tr></thead>
         <tbody>
-          <tr><td><b>GĐ 1 · Nền tảng</b></td><td>2 dev hạ tầng/Auth/API Gateway · 1 dev lõi lớp học · 1 dev khởi tạo di trú (ánh xạ schema)</td></tr>
-          <tr><td><b>GĐ 2 · CTSV</b></td><td>2 dev phân loại + Lark/Base · 1 dev module PM (Kanban realtime) · 1 dev pipeline ETL</td></tr>
-          <tr><td><b>GĐ 3 · AI</b></td><td>2 dev AI Services (RAG/Risk Score) · 1 dev frontend dashboard &amp; chat · 1 dev đối soát &amp; cutover</td></tr>
+          <tr><td><b>S1–S2 · Nền tảng &amp; lớp học</b></td><td>2 dev hạ tầng/Auth/Gateway · 1 dev lõi lớp học &amp; chuẩn hóa môn · 1 dev ánh xạ &amp; ETL di trú · Phước điều phối backlog</td></tr>
+          <tr><td><b>S3 · CTSV</b></td><td>2 dev điểm rèn luyện + phân loại 4 nhóm A–D · 1 dev thông báo &amp; màn hình CTSV · 1 dev ETL · Phước điều phối + hỗ trợ</td></tr>
+          <tr><td><b>S4–S5 · AI &amp; hoàn thiện</b></td><td>2 dev AI (Risk Score + RAG) · 1 dev dashboard &amp; UAT · 1 dev đối soát &amp; cutover · Phước điều phối UAT</td></tr>
         </tbody>
       </table>
-      <p class="sub"><b>Anh</b> đảm nhiệm PM / Product Owner (kế hoạch, backlog, nghiệm thu). Khối lượng ~<b>236 người-ngày ÷ 4 dev ≈ 59 ngày/người</b> — vừa với 18 tuần nếu toàn thời gian. 4 dev kiêm luôn kiểm thử &amp; thiết kế.</p>
+      <p class="sub"><b>Anh</b> + <b>Phước</b> lo PM / sản phẩm (kế hoạch, backlog, nghiệm thu). Khối lượng MVP ~<b>126 ng-ngày</b> / năng lực 5 dev trong 11 tuần ~<b>185–200 ng-ngày</b> → dự phòng ~35%. 5 dev kiêm luôn kiểm thử &amp; thiết kế.</p>
     </div>
     <div class="foot"><span class="brand">LMS AI</span><span>Nhân sự triển khai</span></div>
   </section>
@@ -514,12 +517,12 @@
   <!-- 12. CLOSING -->
   <section class="slide cover">
     <div class="kicker">Cảm ơn</div>
-    <h1>Sẵn sàng <span style="color:var(--accent)">khởi động Sprint 1.1</span></h1>
-    <div class="tag">Một nền tảng — Tự động hóa CTSV · Hỗ trợ học tập bằng AI</div>
+    <h1>Sẵn sàng <span style="color:var(--accent)">khởi động Sprint 1 (16/06)</span></h1>
+    <div class="tag">MVP Go-live 31/08/2026 — Tự động hóa CTSV · Hỗ trợ học tập bằng AI</div>
     <div class="meta">
-      <span class="pill">✅ Phê duyệt phạm vi &amp; nhân sự</span>
+      <span class="pill">✅ Chốt phạm vi MVP &amp; nhân sự</span>
       <span class="pill">✅ Thiết lập CI/CD &amp; công cụ</span>
-      <span class="pill">✅ Bắt đầu 18 tuần triển khai</span>
+      <span class="pill">✅ 11 tuần · Go-live 31/08</span>
     </div>
     <div class="url">🔗 lms-ai-nu.vercel.app</div>
     <div class="foot"><span class="brand">LMS AI</span><span>Liên hệ: rikkeiedu.ai@gmail.com</span></div>
@@ -541,20 +544,25 @@
   const dotEls=[...dots.children];
   // build gantt
   (function(){
-    const labels=['1.1','1.2','1.3','2.1','2.2','2.3','3.1','3.2','3.3'];
-    const colors=['#2E5496','#2E5496','#2E5496','#548235','#548235','#548235','#7030A0','#7030A0','#7030A0'];
+    const labels=['S1','S2','S3','S4','S5','Go-live'];
+    const colors=['#1F3864','#2E5496','#C55A11','#0e8a8a','#7030A0','#c0392b'];
     const rows=[
-      ['Hạ tầng, Docker, CI/CD',0,0],['Auth, migration, JWT',0,1],['API Gateway',1,1],
-      ['Vận hành lớp & điểm danh',1,4],['Module PM (schema+Kanban)',2,3],['Realtime WebSocket',3,3],
-      ['Phân loại 4 nhóm A–D',4,4],['Tích hợp Lark/Base',5,5],['AI: FastAPI+Qdrant+RAG',6,6],
-      ['AI Agent & chấm bài',7,7],['Risk Score & dashboard',8,8],
-      ['Di trú dữ liệu (ETL) v1→v2',0,7],['Cutover & chạy song song',8,8]
+      ['Hạ tầng, Auth/RBAC, Gateway',0,0],
+      ['Ánh xạ & ETL di trú v1→v2',0,4],
+      ['Lõi lớp học & điểm danh',1,1],
+      ['Chuẩn hóa môn (base_subject_id)',1,1],
+      ['CTSV: điểm rèn luyện + phân loại A–D',2,2],
+      ['Thông báo tự động',2,2],
+      ['AI: Risk Score + Trợ giảng RAG',3,3],
+      ['Dashboard cơ bản',3,3],
+      ['Hoàn thiện & UAT',4,4],
+      ['Cutover & Go-live',5,5]
     ];
     const g=document.getElementById('gantt');
     let hd='<div class="hd"><div></div>'+labels.map((l,k)=>'<div class="s" style="background:'+colors[k]+'">'+l+'</div>').join('')+'</div>';
     let body=rows.map(r=>{
       let cells='';
-      for(let k=0;k<9;k++){const on=k>=r[1]&&k<=r[2];cells+='<div class="cell" style="background:'+(on?colors[k]:'#eef2f8')+'"></div>';}
+      for(let k=0;k<6;k++){const on=k>=r[1]&&k<=r[2];cells+='<div class="cell" style="background:'+(on?colors[k]:'#eef2f8')+'"></div>';}
       return '<div class="rw"><div class="nm">'+r[0]+'</div>'+cells+'</div>';
     }).join('');
     g.innerHTML=hd+body;

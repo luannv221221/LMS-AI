@@ -104,7 +104,7 @@ const titlePage = [
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 60 },
     children: [new TextRun({ text: "Ngày phát hành: 15/06/2026", size: 22, color: GREY })] }),
   new Paragraph({ alignment: AlignmentType.CENTER,
-    children: [new TextRun({ text: "Xây lại nền tảng + Di trú dữ liệu từ LMS v1 (Node/NestJS) · 18 tuần · 3 giai đoạn", italics: true, size: 21, color: GREY })] }),
+    children: [new TextRun({ text: "Xây lại nền tảng + Di trú dữ liệu từ LMS v1 (Node/NestJS) · MVP Go-live 31/08/2026 (11 tuần / 5 sprint) · mở rộng Pha 2", italics: true, size: 20, color: GREY })] }),
   new Paragraph({ children: [new PageBreak()] }),
 ];
 
@@ -156,7 +156,7 @@ const sec1 = [
     row(["Phân loại chính xác", "Tự động xếp sinh viên vào 4 nhóm A–D theo điểm rèn luyện và học lực", "Độ chính xác ≥ 90%"]),
     row(["Cảnh báo sớm", "Tính Risk Score thời gian thực, cảnh báo sinh viên nguy cơ", "Phát hiện sớm trước ≥ 2 tuần"]),
     row(["Hỗ trợ AI", "Chấm bài, trợ lý ảo, phân rã công việc dự án bằng AI", "≥ 80% phản hồi hữu ích"]),
-    row(["Triển khai đúng hạn", "Hoàn thành 3 giai đoạn theo kế hoạch", "Go-live trong 18 tuần"]),
+    row(["Triển khai đúng hạn", "Hoàn thành MVP theo 5 sprint", "Go-live MVP 31/08/2026"]),
   ]),
   spacer(120),
   h2("1.4. Phạm vi"),
@@ -170,13 +170,14 @@ const sec1 = [
   bullet("Ứng dụng di động native (giai đoạn 1 dùng web responsive)."),
   bullet("Tích hợp sâu với hệ thống tài chính/ERP của trường."),
   bullet("Sản xuất nội dung học liệu (do bộ phận chuyên môn đảm nhiệm)."),
-  h2("1.5. Tóm tắt lộ trình"),
-  p("Dự án triển khai theo Agile/Scrum, sprint 2 tuần, gồm 3 giai đoạn trong 18 tuần:"),
-  table([1500, 3260, 1400, 3200], ["Giai đoạn", "Trọng tâm", "Thời gian", "Kết quả chính"], [
-    row(["GĐ 1", "Nền tảng & Hạ tầng", "Tuần 1–6", "Hạ tầng, Auth, API Gateway, lõi lớp học, schema PM"], [{bold:true}]),
-    row(["GĐ 2", "Tự động hóa CTSV", "Tuần 7–12", "Kanban realtime, phân loại 4 nhóm, tích hợp Lark/Base"], [{bold:true}]),
-    row(["GĐ 3", "AI & LLM Services", "Tuần 13–18", "RAG, AI Agent, chấm bài, Risk Score, dashboard"], [{bold:true}]),
+  h2("1.5. Chiến lược phát hành: MVP trước, mở rộng sau"),
+  p("Mục tiêu phát hành bản MVP (tối thiểu khả dụng) đúng hạn 31/08/2026. Với nguồn lực 5 dev và quỹ thời gian 11 tuần, phạm vi được chia thành MVP và Pha 2 để đảm bảo go-live đúng hạn mà vẫn chạy thật.", { justify: true }),
+  table([2400, 6960], ["Phạm vi", "Nội dung"], [
+    row(["MVP (đến 31/08)", "Auth/RBAC, API Gateway, hạ tầng; di trú dữ liệu v1→v2; lõi lớp học + điểm danh + chuẩn hóa môn; điểm rèn luyện + phân loại 4 nhóm A–D; AI Risk Score + Trợ giảng RAG (dùng Claude API, không cần GPU); dashboard cơ bản + thông báo"], [{bold:true, color:GREEN}]),
+    row(["Pha 2 (sau go-live)", "Module Khảo thi; Quản lý Dự án (Kanban/Scrum); AI nâng cao (chấm bài tự luận, AI Project Agent, tái phân nhóm động); One Gate (Rika) đầy đủ; Chăm sóc sinh viên; tích hợp Lark/Base; coi thi tự động"], [{bold:true, color:ORANGE}]),
   ]),
+  spacer(80),
+  p("MVP triển khai theo Agile/Scrum: 5 sprint (mỗi sprint 2 tuần) + 1 tuần Cutover & Go-live — chi tiết tại Mục 6. Năng lực ~185–200 người-ngày của 5 dev thừa sức cho khối lượng MVP ~126 người-ngày (dự phòng ~35%).", { justify: true }),
   new Paragraph({ children: [new PageBreak()] }),
 ];
 
@@ -389,7 +390,7 @@ function featTable() {
 }
 const sec4 = [
   h1("5. Các Chức Năng & Ước Lượng Thời Gian"),
-  p("Bảng dưới liệt kê toàn bộ chức năng theo nhóm, gắn với giai đoạn/sprint và ước lượng nỗ lực (người-ngày). Đây là khối lượng công việc; các chức năng chạy song song theo đội nên thời gian lịch (calendar) là 18 tuần.", { justify: true }),
+  p("Bảng dưới liệt kê toàn bộ chức năng (cả MVP và Pha 2) kèm ước lượng nỗ lực (người-ngày) để thấy bức tranh tổng thể. Phần thuộc MVP (~126 người-ngày) được làm trong 11 tuần đến 31/08; phần còn lại thuộc Pha 2 (xem Mục 1.5). Cột Giai đoạn/Sprint dưới đây là tham chiếu khối lượng đầy đủ.", { justify: true }),
   spacer(40),
   featTable(),
   spacer(140),
@@ -409,62 +410,57 @@ const sec4 = [
 
 /* ============================ 5. LỘ TRÌNH SPRINT ============================ */
 function ganttTable() {
-  const labels = ["1.1", "1.2", "1.3", "2.1", "2.2", "2.3", "3.1", "3.2", "3.3"];
-  const widths = [2700, 740, 740, 740, 740, 740, 740, 740, 740, 740];
-  const phaseColor = (i) => (i <= 2 ? BLUE : i <= 5 ? GREEN : PURPLE);
+  const labels = ["S1", "S2", "S3", "S4", "S5", "Go-live"];
+  const widths = [2700, 1110, 1110, 1110, 1110, 1110, 1110];
+  const colColor = (i) => [NAVY, BLUE, ORANGE, ACCENT, PURPLE, "C00000"][i];
   const rows = [
-    ["Hạ tầng, Docker, CI/CD", 0, 0],
-    ["Auth, DB migration, JWT", 0, 1],
-    ["API Gateway", 1, 1],
-    ["Vận hành lớp & điểm danh", 1, 4],
-    ["Module PM (schema + Kanban)", 2, 3],
-    ["Realtime WebSocket", 3, 3],
-    ["Phân loại 4 nhóm A–D", 4, 4],
-    ["Tích hợp Lark/Base", 5, 5],
-    ["AI: FastAPI + Qdrant + RAG", 6, 6],
-    ["AI Agent & chấm bài", 7, 7],
-    ["Risk Score & dashboard", 8, 8],
-    ["Di trú dữ liệu (ETL) v1→v2", 0, 7],
-    ["Cutover & chạy song song", 8, 8],
+    ["Hạ tầng, Auth/RBAC, API Gateway", 0, 0],
+    ["Ánh xạ & ETL di trú v1→v2", 0, 4],
+    ["Lõi lớp học & điểm danh", 1, 1],
+    ["Chuẩn hóa môn (base_subject_id)", 1, 1],
+    ["CTSV: điểm rèn luyện + phân loại A–D", 2, 2],
+    ["Thông báo tự động", 2, 2],
+    ["AI: Risk Score + Trợ giảng RAG", 3, 3],
+    ["Dashboard cơ bản", 3, 3],
+    ["Hoàn thiện & UAT", 4, 4],
+    ["Cutover & Go-live", 5, 5],
   ];
-  // header: sprint labels with phase grouping note
   const head = new TableRow({ tableHeader: true, children: [
     cell("Hạng mục \\ Sprint", { w: widths[0], fill: NAVY, bold: true, color: "FFFFFF", align: AlignmentType.LEFT }),
-    ...labels.map((l, i) => cell(l, { w: widths[i + 1], fill: phaseColor(i), bold: true, color: "FFFFFF", align: AlignmentType.CENTER, size: 16 })),
+    ...labels.map((l, i) => cell(l, { w: widths[i + 1], fill: colColor(i), bold: true, color: "FFFFFF", align: AlignmentType.CENTER, size: 16 })),
   ] });
   const dataRows = rows.map((r) => new TableRow({ children: [
     cell(r[0], { w: widths[0], bold: true, align: AlignmentType.LEFT, size: 18 }),
     ...labels.map((_, i) => {
       const active = i >= r[1] && i <= r[2];
-      return cell("", { w: widths[i + 1], fill: active ? phaseColor(i) : "FFFFFF" });
+      return cell("", { w: widths[i + 1], fill: active ? colColor(i) : "FFFFFF" });
     }),
   ] }));
   return new Table({ width: { size: CONTENT_W, type: WidthType.DXA }, columnWidths: widths, rows: [head, ...dataRows] });
 }
 const sec5 = [
-  h1("6. Lộ Trình Triển Khai Theo Sprint"),
-  p("Sơ đồ Gantt theo 9 sprint (mỗi sprint 2 tuần). Màu xanh dương = GĐ 1, xanh lá = GĐ 2, tím = GĐ 3. Di trú dữ liệu là workstream chạy xuyên suốt, kết thúc bằng cutover."),
+  h1("6. Lộ Trình Triển Khai (MVP – Go-live 31/08/2026)"),
+  p("Phạm vi MVP được triển khai trong 11 tuần (16/06 → 31/08/2026): 5 sprint (mỗi sprint 2 tuần) + 1 tuần Cutover & Go-live. Các hạng mục ngoài MVP chuyển sang Pha 2 (xem Mục 1.5).", { justify: true }),
+  p("Sơ đồ Gantt theo 5 sprint MVP + tuần Go-live. Di trú dữ liệu là workstream chạy xuyên suốt, kết thúc bằng cutover.", { italics: true, color: GREY }),
   ganttTable(),
   spacer(160),
-  h2("6.1. Chi tiết các sprint"),
-  table([1500, 1400, 6460], ["Sprint", "Tuần", "Nội dung"], [
-    row(["1.1", "1–2", "Thiết lập môi trường Docker, CI/CD, migration CSDL, xác thực JWT"]),
-    row(["1.2", "3–4", "Triển khai API Gateway, vận hành lớp học cốt lõi, điểm danh"]),
-    row(["1.3", "5–6", "Lược đồ CSDL module PM, phát triển module Quản lý Dự án"]),
-    row(["2.1", "7–8", "Giao diện Kanban/Scrum, cập nhật realtime qua WebSocket"]),
-    row(["2.2", "9–10", "Tính điểm danh/rèn luyện, tự động phân loại 4 nhóm"]),
-    row(["2.3", "11–12", "Tích hợp Lark/Base API, luồng bàn giao tự động"]),
-    row(["3.1", "13–14", "FastAPI server, Qdrant Vector DB, module RAG"]),
-    row(["3.2", "15–16", "AI Project Agent, chấm bài tự động"]),
-    row(["3.3", "17–18", "Risk Score engine, dashboard dự báo"]),
+  h2("6.1. Chi tiết các sprint MVP"),
+  table([1500, 1700, 6160], ["Sprint", "Thời gian", "Nội dung"], [
+    row(["S1", "16/06 – 29/06", "Hạ tầng Docker/CI-CD, Auth & RBAC, API Gateway, ánh xạ schema v1→v2"]),
+    row(["S2", "30/06 – 13/07", "Lõi lớp học (lớp, lịch, điểm danh), chuẩn hóa môn, pipeline ETL di trú"]),
+    row(["S3", "14/07 – 27/07", "CTSV: điểm rèn luyện (process-daily), phân loại 4 nhóm A–D, thông báo"]),
+    row(["S4", "28/07 – 10/08", "AI (Claude API): Risk Score, Trợ giảng RAG (Qdrant), dashboard cơ bản"]),
+    row(["S5", "11/08 – 24/08", "Đối soát di trú, UAT với CTSV/GV, sửa lỗi & tối ưu"]),
+    row(["Go-live", "25/08 – 31/08", "Cutover, chuyển người dùng sang v2, hypercare"], [{bold:true}]),
   ]),
   spacer(120),
   h2("6.2. Cột mốc chính"),
-  table([1300, 4200, 1800, 2060], ["Mã", "Cột mốc", "Tuần", "Tiêu chí"], [
-    row(["M1", "Hoàn tất nền tảng & hạ tầng", "T6", "Auth + lớp học chạy được"]),
-    row(["M2", "Tự động hóa CTSV hoạt động", "T12", "Phân loại 4 nhóm tự động"]),
-    row(["M3", "AI Services + di trú thử nghiệm", "T16", "RAG + chấm bài; ETL chạy trên staging"]),
-    row(["M4", "Cutover & Go-live v2", "T18", "Di trú chính thức, người dùng chuyển sang v2"]),
+  table([1300, 4200, 1800, 2060], ["Mã", "Cột mốc", "Thời điểm", "Tiêu chí"], [
+    row(["M1", "Nền tảng & lõi lớp học xong", "13/07", "Auth + lớp học + điểm danh chạy được; ETL khởi động"]),
+    row(["M2", "Tự động hóa CTSV hoạt động", "27/07", "Phân loại 4 nhóm A–D tự động"]),
+    row(["M3", "AI hoạt động", "10/08", "Risk Score cảnh báo + Trợ giảng RAG có trích dẫn"]),
+    row(["M4", "Sẵn sàng go-live (UAT đạt)", "24/08", "Đối soát di trú đạt; UAT được nghiệm thu"]),
+    row(["🚀", "Cutover & Go-live MVP", "31/08", "Di trú chính thức, người dùng dùng v2"], [{bold:true, color:"C00000"}]),
   ]),
   new Paragraph({ children: [new PageBreak()] }),
 ];
@@ -489,25 +485,26 @@ function raciTable() {
 const sec6 = [
   h1("7. Nhân Sự Triển Khai"),
   h2("7.1. Thành viên dự án"),
-  p("Đội triển khai gồm 1 PM (kiêm Product Owner) và 4 lập trình viên full-stack. Các dev phân công linh hoạt theo sprint, kiêm luôn kiểm thử và thiết kế giao diện."),
+  p("Đội triển khai gồm 1 PM (kiêm Product Owner) và 5 lập trình viên full-stack; trong đó Phước hỗ trợ thêm phần PM sản phẩm (backlog, điều phối, cầu nối nghiệp vụ) cùng anh. Các dev phân công linh hoạt theo sprint, kiêm luôn kiểm thử và thiết kế giao diện."),
   table([2200, 2700, 4460], ["Thành viên", "Vai trò", "Trách nhiệm chính"], [
     row(["Anh (chủ dự án)", "PM / Product Owner", "Lập kế hoạch, điều phối, quản lý backlog & rủi ro, nghiệm thu"], [{bold:true},L, L]),
     row(["Hoàng", "Full-stack Developer", "Phát triển full-stack (NestJS/FastAPI/Next.js), kiêm review & kiểm thử"], [{bold:true},L, L]),
     row(["Dương", "Full-stack Developer", "Phát triển full-stack, kiêm review & kiểm thử"], [{bold:true},L, L]),
     row(["Cao", "Full-stack Developer", "Phát triển full-stack, kiêm review & kiểm thử"], [{bold:true},L, L]),
     row(["Khoa", "Full-stack Developer", "Phát triển full-stack, kiêm review & kiểm thử"], [{bold:true},L, L]),
+    row(["Phước", "Full-stack Dev + hỗ trợ PM", "Phát triển full-stack; hỗ trợ PM sản phẩm: backlog, điều phối, cầu nối nghiệp vụ"], [{bold:true},L, L]),
   ]),
   spacer(60),
-  p("Quy mô đội: 4 dev full-stack + 1 PM, làm việc theo Agile/Scrum trong 18 tuần.", { bold: true, color: NAVY }),
+  p("Quy mô đội: 5 dev full-stack + 1 PM (Phước hỗ trợ thêm PM sản phẩm), làm việc theo Agile/Scrum trong 11 tuần MVP (đến 31/08/2026).", { bold: true, color: NAVY }),
   spacer(40),
-  p("Năng lực & khối lượng: tổng nỗ lực ~236 người-ngày ÷ 4 dev ≈ 59 ngày/người, vừa với 18 tuần nếu các dev tham gia toàn thời gian (~65% thời lượng dành cho phát triển, phần còn lại cho họp, kiểm thử, di trú và xử lý lỗi). Nếu tham gia bán thời gian, cần giãn tiến độ tương ứng.", { italics: true, color: GREY, justify: true }),
+  p("Năng lực & khối lượng MVP: năng lực 5 dev trong 11 tuần ≈ 185–200 người-ngày hiệu dụng (sau khi trừ ~30% cho họp, kiểm thử, di trú và xử lý lỗi); khối lượng MVP ~126 người-ngày → dự phòng ~35%. Mức dự phòng dồi dào này giảm rủi ro trễ hạn và có thể cho phép kéo sớm 1–2 hạng mục Pha 2 nếu tiến độ thuận lợi. Điều kiện: đội toàn thời gian và chốt phạm vi từ đầu.", { italics: true, color: GREY, justify: true }),
   spacer(80),
-  h2("7.2. Gợi ý phân công theo giai đoạn (linh hoạt)"),
-  p("4 dev đều full-stack nên có thể luân phiên; bảng dưới chỉ là gợi ý phân luồng để phối hợp, không cố định:"),
-  table([1600, 7760], ["Giai đoạn", "Phân luồng gợi ý cho 4 dev"], [
-    row(["GĐ 1 – Nền tảng", "2 dev: hạ tầng Docker/CI-CD, Auth, API Gateway · 1 dev: lõi lớp học & schema · 1 dev: khởi tạo di trú (ánh xạ schema v1→v2)"], [{bold:true},L]),
-    row(["GĐ 2 – CTSV", "2 dev: phân loại 4 nhóm, tích hợp Lark/Base · 1 dev: module PM (Kanban + realtime) · 1 dev: pipeline ETL di trú"], [{bold:true},L]),
-    row(["GĐ 3 – AI", "2 dev: AI Services (FastAPI/RAG/Risk Score) · 1 dev: frontend dashboard & chat AI · 1 dev: đối soát dữ liệu & cutover"], [{bold:true},L]),
+  h2("7.2. Gợi ý phân công theo sprint MVP (linh hoạt)"),
+  p("5 dev đều full-stack nên có thể luân phiên; bảng dưới chỉ là gợi ý phân luồng để phối hợp, không cố định. Phước thường giữ vai điều phối backlog/sản phẩm bên cạnh phát triển:"),
+  table([1900, 7460], ["Sprint", "Phân luồng gợi ý cho 5 dev"], [
+    row(["S1–S2 · Nền tảng & lớp học", "2 dev: hạ tầng/CI-CD, Auth/RBAC, API Gateway · 1 dev: lõi lớp học, điểm danh, chuẩn hóa môn · 1 dev: ánh xạ & ETL di trú · 1 dev (Phước): điều phối backlog + hỗ trợ tính năng"], [{bold:true},L]),
+    row(["S3 · CTSV", "2 dev: điểm rèn luyện + phân loại 4 nhóm A–D · 1 dev: thông báo & màn hình CTSV · 1 dev: tiếp tục ETL di trú · 1 dev (Phước): điều phối + hỗ trợ"], [{bold:true},L]),
+    row(["S4–S5 · AI & hoàn thiện", "2 dev: AI (Risk Score + Trợ giảng RAG) · 1 dev: dashboard & UAT · 1 dev: đối soát di trú & cutover · 1 dev (Phước): điều phối UAT + hỗ trợ"], [{bold:true},L]),
   ]),
   spacer(120),
   h2("7.3. Ma trận trách nhiệm (RACI)"),
@@ -547,7 +544,7 @@ const sec7 = [
     riskRow(["R3", "Phân loại 4 nhóm gây tranh cãi/bất công", "Trung bình", "Cao", "Minh bạch tiêu chí, cho phép phúc tra, con người ra quyết định cuối"]),
     riskRow(["R4", "Dữ liệu kỷ luật/cá nhân sinh viên bị lộ", "Thấp", "Cao", "Mã hóa, phân quyền chặt, nhật ký kiểm toán, tuân thủ bảo vệ dữ liệu"]),
     riskRow(["R5", "Phụ thuộc tích hợp Lark/Base", "Trung bình", "Trung bình", "Trừu tượng hóa adapter, cơ chế retry, phương án dự phòng"]),
-    riskRow(["R6", "Phình phạm vi gây trễ 18 tuần", "Cao", "Trung bình", "Quản lý thay đổi, ưu tiên MVP theo sprint, đệm tiến độ"]),
+    riskRow(["R6", "Phình phạm vi gây trễ mốc 31/08", "Cao", "Cao", "Chốt phạm vi MVP từ đầu, đẩy phát sinh sang Pha 2, đệm tiến độ"]),
     riskRow(["R7", "Thiếu kỹ sư AI/GPU", "Trung bình", "Trung bình", "Đào tạo, thuê tư vấn, tài liệu hóa kiến thức"]),
     riskRow(["R8", "Gián đoạn dịch vụ khi cutover", "Trung bình", "Cao", "Chạy song song v1/v2, cutover ngoài giờ cao điểm, kế hoạch rollback"]),
   ]),
@@ -696,7 +693,7 @@ const sec10 = [
   numbered("Rà soát ước lượng & nhân sự theo nguồn lực thực tế."),
   numbered("Phê duyệt phạm vi, ngân sách và đội dự án."),
   numbered("Thiết lập công cụ quản lý & môi trường CI/CD."),
-  numbered("Khởi động Sprint 1.1."),
+  numbered("Khởi động Sprint S1 (16/06/2026)."),
   spacer(200), ruleP(),
   p("— Kết thúc tài liệu —", { italics: true, color: GREY }),
 ];

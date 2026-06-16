@@ -30,7 +30,17 @@
       "Bash(gh repo *)",
       "WebFetch(domain:github.com)",
       "Bash(git ls-remote *)",
-      "Bash(echo \"exit: $?\")"
+      "Bash(echo \"exit: $?\")",
+      "mcp__visualize__read_me",
+      "Bash(open \"/Users/luannguyen/Desktop/LMS-AI/So_Do_Chuc_Nang_LMS_AI.html\")",
+      "Bash(open \"/Users/luannguyen/Desktop/LMS-AI/Mo_Ta_Nghiep_Vu_Chuc_Nang.docx\")",
+      "Bash(open /Users/luannguyen/Desktop/LMS-AI/So_Do_Chuc_Nang_LMS_AI.html)",
+      "Bash(open \"/Users/luannguyen/Desktop/LMS-AI/Lo_Trinh_MVP_31_08.html\")",
+      "Bash(perl -0pi -e 's/200px repeat\\\\\\(9,1fr\\\\\\)/200px repeat\\(6,1fr\\)/g' LMS_AI_Slides.html)",
+      "Bash(node -e 'const fs=require\\(\"fs\"\\);const h=fs.readFileSync\\(\"LMS_AI_Slides.html\",\"utf8\"\\);const o=\\(h.match\\(/<section/g\\)||[]\\).length,c=\\(h.match\\(/<\\\\/section>/g\\)||[]\\).length;console.log\\(\"section open/close:\",o,c,o===c?\"OK\":\"MISMATCH\"\\);console.log\\(\"Còn \\\\\"18 tuần\\\\\"?\",/18 tuần|18&nbsp;tuần/.test\\(h\\)?\"CÒN ⚠️\":\"hết ✓\"\\);console.log\\(\"Còn \\\\\"Sprint 1.1\\\\\"?\",h.includes\\(\"Sprint 1.1\"\\)?\"CÒN ⚠️\":\"hết ✓\"\\);console.log\\(\"Còn \\\\\"9 Sprint\\\\\"?\",h.includes\\(\"9 Sprint\"\\)?\"CÒN ⚠️\":\"hết ✓\"\\);[\"Go-live 31/08\",\"S1–S2\",\"Cutover & Go-live MVP\",\"126 ng-ngày\",\"5 Sprint + Go-live\"].forEach\\(s=>console.log\\(h.includes\\(s\\)?\"✓\":\"✗\",s\\)\\);')",
+      "Bash(open Ke_Hoach_Trien_Khai_LMS_AI.docx)",
+      "Bash(node -e 'const fs=require\\(\"fs\"\\);const h=fs.readFileSync\\(\"LMS_AI_Slides.html\",\"utf8\"\\);const o=\\(h.match\\(/<section/g\\)||[]\\).length,c=\\(h.match\\(/<\\\\/section>/g\\)||[]\\).length;console.log\\(\"open/close:\",o,c,o===c?\"OK\":\"MISMATCH\"\\);[\"1 PM + 5 Dev\",\"Phước\",\"185–200 ng-ngày\"].forEach\\(s=>console.log\\(h.includes\\(s\\)?\"✓\":\"✗\",s\\)\\);')",
+      "Bash(open Lo_Trinh_MVP_31_08.html)"
     ]
   }
 }
